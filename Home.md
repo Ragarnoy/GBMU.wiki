@@ -16,7 +16,8 @@ Videos:
 
 
 Repos:
-- [RustyBoy (see `Implementation`)](https://github.com/RamiHg/RustyBoy)  
+- [RustyBoy (see `Implementation`)](https://github.com/RamiHg/RustyBoy)
+- [RBoy](https://github.com/mvdnes/rboy)
 
 Articles:  
 - [Programming a Gameboy Color emulator](https://mattbruv.github.io/gameboy-crust/)  
