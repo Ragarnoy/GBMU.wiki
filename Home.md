@@ -7,6 +7,7 @@ Documentation:
 - [Intra 42 GB Programming Manual PDF](https://cdn.intra.42.fr/pdf/pdf/19202/gb-programming-manual.pdf)
 - [Gameboy CPU Manual](http://marc.rawer.de/Gameboy/Docs/GBCPUman.pdf) 
 - [Everything You Always Wanted To Know About GAMEBOY](http://bgb.bircd.org/pandocs.htm)
+- [GameBoy Emulation in JavaScript: The CPU](http://imrannazar.com/GameBoy-Emulation-in-JavaScript:-The-CPU)
 
 Videos:
 - [Building A Gameboy Emulator with Rust](https://www.youtube.com/watch?v=8vuzp5hU53E&list=PLye7LM1YVhDHR4TGMklN3tMt_J2jIrn1w)
