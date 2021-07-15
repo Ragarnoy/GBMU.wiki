@@ -23,3 +23,4 @@ Repos:
 
 Articles:  
 - [Programming a Gameboy Color emulator](https://mattbruv.github.io/gameboy-crust/)  
+- [GameBoy Architecture](https://www.copetti.org/writings/consoles/game-boy/)
