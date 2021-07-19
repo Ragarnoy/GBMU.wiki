@@ -11,7 +11,6 @@ Documentation:
 - [DMG-01 book](https://rylev.github.io/DMG-01/public/book/)
 - [gbdev - pandoc](https://gbdev.io/pandocs/)
 
-
 Videos:
 - [Building A Gameboy Emulator with Rust](https://www.youtube.com/watch?v=8vuzp5hU53E&list=PLye7LM1YVhDHR4TGMklN3tMt_J2jIrn1w)
 - [Oh Boy! Creating a Game Boy Emulator in Rust](https://www.youtube.com/watch?v=B7seNuQncvU)
