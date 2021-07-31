@@ -26,3 +26,4 @@ Repos:
 Articles:  
 - [Programming a Gameboy Color emulator](https://mattbruv.github.io/gameboy-crust/)  
 - [GameBoy Architecture](https://www.copetti.org/writings/consoles/game-boy/)
+- [Writing an emulator: the first pixel](https://blog.tigris.fr/2019/09/15/writing-an-emulator-the-first-pixel/)
