@@ -12,9 +12,12 @@ The Adress bus is mapped like the following:
 | Video RAM    |  `0x8000`   |  `0x9FFF`   |                                        |
 | External RAM |  `0xA000`   |  `0xBFFF`   | Optional RAM provided by the Cartridge |
 | RAM          |  `0xC000`   |  `0xDFFF`   | Internal RAM provided by the Gameboy   |
-| OAM RAM      |  `0xFE00`   |  `0xFE9F`   | Sprite RAM                             |
+| ERAM         |  `0xE000`   |  `0xFDFF`   | Echo RAM, mirror of `[0xC000-0xDDFF]`  |
+| OAM RAM      |  `0xFE00`   |  `0xFE9F`   | Sprite Attribute Table                 |
+|              |  `0xFEA0`   |  `0xFEFF`   | Not Usable                             |
 | I/O          |  `0xFF00`   |  `0xFF7F`   |                                        |
-| HRAM         |  `0xFF80`   |  `0xFFFF`   | High RAM (mean faster acess for GB)    |
+| HRAM         |  `0xFF80`   |  `0xFFFE`   | High RAM (mean faster acess for GB)    |
+| IE           |  `0xFFFF`   |  `0xFFFF`   | Interrupt Enable Register              |
 
 ## Sources
 
