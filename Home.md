@@ -14,6 +14,7 @@ Welcome to the GBMU wiki!
   - [MBC catridge](https://gbdev.io/pandocs/MBCs.html)
 - [Decoding Z80 opcode](https://gb-archive.github.io/salvage/decoding_gbz80_opcodes/Decoding%20Gamboy%20Z80%20Opcodes.html)
 - [WTF is DAA](https://ehaskins.com/2018-01-30%20Z80%20DAA/)
+- [Gameboy Bank Switching](https://b13rg.github.io/Gameboy-Bank-Switching/)
 
 ## Videos
 - [Building A Gameboy Emulator with Rust](https://www.youtube.com/watch?v=8vuzp5hU53E&list=PLye7LM1YVhDHR4TGMklN3tMt_J2jIrn1w)
