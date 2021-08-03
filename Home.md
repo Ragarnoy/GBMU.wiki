@@ -33,3 +33,9 @@ Welcome to the GBMU wiki!
 - [Programming a Gameboy Color emulator](https://mattbruv.github.io/gameboy-crust/)
 - [GameBoy Architecture](https://www.copetti.org/writings/consoles/game-boy/)
 - [Writing an emulator: the first pixel](https://blog.tigris.fr/2019/09/15/writing-an-emulator-the-first-pixel/)
+
+## BIOS
+
+- [BIOS list](https://gbdev.gg8.se/files/roms/bootroms/)
+  > need to check is these bios are valid
+- [Gameboy Boostrap ROM](https://gbdev.gg8.se/wiki/articles/Gameboy_Bootstrap_ROM)
