@@ -20,7 +20,7 @@ The Adress bus is mapped like the following:
 | ERAM         |  `0xE000`   |  `0xFDFF`   | Echo RAM, mirror of `[0xC000-0xDDFF]`  |
 | OAM RAM      |  `0xFE00`   |  `0xFE9F`   | Sprite Attribute Table                 |
 |              |  `0xFEA0`   |  `0xFEFF`   | Not Usable                             |
-| I/O          |  `0xFF00`   |  `0xFF7F`   |                                        |
+| I/O          |  `0xFF00`   |  `0xFF7F`   | I/O register                           |
 | HRAM         |  `0xFF80`   |  `0xFFFE`   | High RAM (mean faster acess for GB)    |
 | IE           |  `0xFFFF`   |  `0xFFFF`   | Interrupt Enable Register              |
 
