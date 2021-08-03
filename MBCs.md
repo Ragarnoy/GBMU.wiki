@@ -12,6 +12,7 @@ A MBC allow to expand the available address space by bank switching.
     - [Architecture](#architecture)
       - [Enable RAM](#enable-ram)
       - [Change ROM Bank Number](#change-rom-bank-number)
+        - [Warning on special value](#warning-on-special-value)
       - [Special 2-bit register](#special-2-bit-register)
       - [Change Banking Mode](#change-banking-mode)
         - [Rom Mode](#rom-mode)
@@ -52,6 +53,19 @@ The bank number can be in the range `0x01-0x1F` so only the first 5-bits are tak
 > We kept the first 5 bits : `n = (0xE1 & 0x1F) = 0x1`, so the bank **1** is selected
 
 when the game need to use a bank number `> 0x1f` see [banking mode](#change-banking-mode)
+
+##### Warning on special value
+
+When `0` is written, the MBC tranaltes that value to `1`
+
+> A bank the first 5 bit set to 0 cannot be selected
+
+| Value  | Mapped |
+| ------ | ------ |
+| `0x00` | `0x01` |
+| `0x20` | `0x21` |
+| `0x40` | `0x41` |
+| `0x60` | `0x61` |
 
 #### Special 2-bit register
 
