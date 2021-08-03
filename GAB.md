@@ -2,6 +2,11 @@
 
 The Gameboy use a 16-bit address bus, so the gameboy is limited to address in the range `0-0xffff` (or `0-65535`) that 64KiB of mapped data
 
+- [GameBoy Address Bus](#gameboy-address-bus)
+  - [How the Adress Bus is architectured](#how-the-adress-bus-is-architectured)
+  - [Boot ROM](#boot-rom)
+  - [Sources](#sources)
+
 ## How the Adress Bus is architectured
 
 The Adress bus is mapped like the following:
@@ -18,6 +23,12 @@ The Adress bus is mapped like the following:
 | I/O          |  `0xFF00`   |  `0xFF7F`   |                                        |
 | HRAM         |  `0xFF80`   |  `0xFFFE`   | High RAM (mean faster acess for GB)    |
 | IE           |  `0xFFFF`   |  `0xFFFF`   | Interrupt Enable Register              |
+
+## Boot ROM
+
+Boot ROM or BIOS is code that is runned by the Gameboy before the ROM. \
+The BIOS is first map to `0x0000-0x00ff`. \
+After success this area is taken over by the ROM of the cartridge.
 
 ## Sources
 
