@@ -16,6 +16,7 @@ Welcome to the GBMU wiki!
 - [Decoding Z80 opcode](https://gb-archive.github.io/salvage/decoding_gbz80_opcodes/Decoding%20Gamboy%20Z80%20Opcodes.html)
 - [WTF is DAA](https://ehaskins.com/2018-01-30%20Z80%20DAA/)
 - [Gameboy Bank Switching](https://b13rg.github.io/Gameboy-Bank-Switching/)
+- [Gameboy: Complete Technical Reference](https://gekkio.fi/files/gb-docs/gbctr.pdf)
 
 ## Videos
 
