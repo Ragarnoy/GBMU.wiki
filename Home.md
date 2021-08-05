@@ -36,6 +36,7 @@ Welcome to the GBMU wiki!
 - [Programming a Gameboy Color emulator](https://mattbruv.github.io/gameboy-crust/)
 - [GameBoy Architecture](https://www.copetti.org/writings/consoles/game-boy/)
 - [Writing an emulator: the first pixel](https://blog.tigris.fr/2019/09/15/writing-an-emulator-the-first-pixel/)
+- [Cofee GB implementation](https://blog.rekawek.eu/2017/02/09/coffee-gb/)
 
 ## BIOS
 
