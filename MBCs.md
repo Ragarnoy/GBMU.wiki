@@ -215,4 +215,6 @@ This set the register to represente the current time of the internal clock, a sy
 - [MBCs](https://gbdev.io/pandocs/MBCs.html)
   - [No MBC](https://gbdev.io/pandocs/nombc.html)
   - [MBC1](https://gbdev.io/pandocs/MBC1.html)
+  - [MBC2](https://gbdev.io/pandocs/MBC2.html)
+  - [MBC3](https://gbdev.io/pandocs/MBC3.html)
 - [How to switch bank](https://b13rg.github.io/Gameboy-Bank-Switching/)
