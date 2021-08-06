@@ -30,6 +30,12 @@ A MBC allow to expand the available address space by bank switching.
       - [Select the Rom Bank Number of MBC3](#select-the-rom-bank-number-of-mbc3)
       - [Ram Bank Number or RTC register Selection](#ram-bank-number-or-rtc-register-selection)
       - [Latch Clock Data](#latch-clock-data)
+  - [MBC5](#mbc5)
+    - [Architecture of MBC5](#architecture-of-mbc5)
+    - [Registers of MBC5](#registers-of-mbc5)
+      - [Ram enabling](#ram-enabling)
+      - [Selecting the Rom Bank of MBC5](#selecting-the-rom-bank-of-mbc5)
+    - [Selecting the RAM bank of MBC5](#selecting-the-ram-bank-of-mbc5)
   - [Sources](#sources)
 
 ## No MBC
@@ -156,11 +162,11 @@ Only the lower 4 bits are taken into account (max rom are 16). when the value is
 
 ### Architecture of MBC3
 
-| Name       | Lower Bound | Upper Bound | Description                                 | Mode         |
-| ---------- | :---------: | :---------: | ------------------------------------------- | ------------ |
-| ROM Bank 0 |  `0x0000`   |  `0x3FFF`   | Contains the first 16 KiB of the ROM        | Read Only    |
-| ROM Bank n |  `0x40000`  |  `0x7FFF`   | Contains the 16 KiB of the Cartridge Bank n | Read Only    |
-| Ram        |  `0xA000`   |  `0xBFFF`   | Contains the RAM builtin the controller     | Read / Write |
+| Name            | Lower Bound | Upper Bound | Description                                        | Mode         |
+| --------------- | :---------: | :---------: | -------------------------------------------------- | ------------ |
+| ROM Bank 0      |  `0x0000`   |  `0x3FFF`   | Contains the first 16 KiB of the ROM               | Read Only    |
+| ROM Bank n      |  `0x40000`  |  `0x7FFF`   | Contains the 16 KiB of the Cartridge Bank n        | Read Only    |
+| Ram Bank or RTC |  `0xA000`   |  `0xBFFF`   | Contains the RAM bank n or the register of the RTC | Read / Write |
 
 ### Registers of MBC3
 
@@ -192,7 +198,9 @@ Writing a value of `0x0A` into the area `0x0000-0x1FFF` will enable the RAM / TI
 
 #### Select the Rom Bank Number of MBC3
 
-When writting into the area `0x2000-0x3FFF`, the 7th first bits of the value will indicated the ROM Bank Number
+When writting into the area `0x2000-0x3FFF`, the 7th first bits of the value will indicated the ROM Bank Number.
+
+When writting the value `0` it'll default to bank number `1`.
 
 Example: `0xC5 (0b1100_0101)` => `0x45 (0b0100_0101)`
 
@@ -209,6 +217,46 @@ Writting specific value into the area `0x4000-0x5FFF` allow the select:
 When writing the sequence `0x00 -> 0x01` in the area `0x6000-0x7FFF` will update the RTC register from the internal clock of the cartridge.
 
 This set the register to represente the current time of the internal clock, a syncronisation between the register and the clock
+
+## MBC5
+
+`MBC5` are limited to 8MiB of ROM and 128 KiB of RAM
+
+### Architecture of MBC5
+
+| Name       | Lower Bound | Upper Bound | Description                                 | Mode         |
+| ---------- | :---------: | :---------: | ------------------------------------------- | ------------ |
+| ROM Bank 0 |  `0x0000`   |  `0x3FFF`   | Contains the first 16 KiB of the ROM        | Read Only    |
+| ROM Bank n |  `0x40000`  |  `0x7FFF`   | Contains the 16 KiB of the Cartridge Bank n | Read Only    |
+| Ram Bank n |  `0xA000`   |  `0xBFFF`   | Contains the Ram Bank n of the Cartridge    | Read / Write |
+
+### Registers of MBC5
+
+`MBC5` have the following register:
+
+- [Ram enabling](#ram-enabling)
+- [Rom Bank number](#selecting-the-rom-bank-of-mbc5)
+- [Ram Bank number](#selecting-the-ram-bank-of-mbc5)
+
+#### Ram enabling
+
+To enable the ram for `read/write` operation, you need to write the value `0x0A` into the area of `0x0000-0x1FFF`.
+You can disable the ram by writing `0x00`
+
+> Apperently only the 4th least significant bits are use the enable or not the RAM, so writing `0x1A` will enable it
+
+#### Selecting the Rom Bank of MBC5
+
+To selected the Rom bank number, you've 2 area were to write for selecting the ROM bank number since his value can be contain in a 9-bits wide number (max value is `0x1FF`)
+
+Writting to the area `0x2000-0x2FFF` allow to set the first 8th bits of the bank number
+Writting to the area `0x3000-0x3FFF` allow to set the 9th bits of the bank number
+
+> As opposed as the previous MBCs setting the value `0` will not default to `1` but effectively select the ROM bank `0`
+
+### Selecting the RAM bank of MBC5
+
+To select the RAM bank number, write the value from the range `0x00-0x0F` into the area `0x4000-0x5FFF`
 
 ## Sources
 
