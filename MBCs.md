@@ -22,6 +22,14 @@ A MBC allow to expand the available address space by bank switching.
     - [Registers of MBC2](#registers-of-mbc2)
       - [Enable the RAM of MBC2](#enable-the-ram-of-mbc2)
       - [Select the ROM bank of MBC2](#select-the-rom-bank-of-mbc2)
+  - [MBC3](#mbc3)
+    - [Architecture of MBC3](#architecture-of-mbc3)
+    - [Registers of MBC3](#registers-of-mbc3)
+      - [Real Time Clock register](#real-time-clock-register)
+      - [RAM and Timer enabling](#ram-and-timer-enabling)
+      - [Select the Rom Bank Number of MBC3](#select-the-rom-bank-number-of-mbc3)
+      - [Ram Bank Number or RTC register Selection](#ram-bank-number-or-rtc-register-selection)
+      - [Latch Clock Data](#latch-clock-data)
   - [Sources](#sources)
 
 ## No MBC
@@ -141,6 +149,66 @@ When the address have his 8th bit on (`(addr & 0x100) == 1`), the value that is 
 **BY Default** The ROM bank is 1
 
 Only the lower 4 bits are taken into account (max rom are 16). when the value is `0` default to `1`
+
+## MBC3
+
+`MBC3` cartridges are limited to 2MiB of ROM and 32KiB of RAM
+
+### Architecture of MBC3
+
+| Name       | Lower Bound | Upper Bound | Description                                 | Mode         |
+| ---------- | :---------: | :---------: | ------------------------------------------- | ------------ |
+| ROM Bank 0 |  `0x0000`   |  `0x3FFF`   | Contains the first 16 KiB of the ROM        | Read Only    |
+| ROM Bank n |  `0x40000`  |  `0x7FFF`   | Contains the 16 KiB of the Cartridge Bank n | Read Only    |
+| Ram        |  `0xA000`   |  `0xBFFF`   | Contains the RAM builtin the controller     | Read / Write |
+
+### Registers of MBC3
+
+`MBC3` have the following register:
+
+- Real Time Clock register
+- [RAM/Timer enabling](#ram-and-timer-enabling)
+- [ROM Number](#select-the-rom-bank-number-of-mbc3)
+- [RAM/RTC mode](#ram-bank-number-or-rtc-register-selection)
+- [Latch Clock Data](#latch-clock-data)
+
+#### Real Time Clock register
+
+The `MBC3` has an internal clock that can be read by [latching the clock data](#latch-clock-data) and [Selecting the RTC mode](#ram-bank-number-or-rtc-register-selection)
+
+The RTC have the following register with their corresponding index value for selection
+
+| Name                  | Range   | Id     | Description                                                                                |
+| --------------------- | ------- | ------ | ------------------------------------------------------------------------------------------ |
+| Seconds               | `0-59`  | `0x08` |                                                                                            |
+| Minutes               | `0-59`  | `0x09` |                                                                                            |
+| Hours                 | `0-23`  | `0x0A` |                                                                                            |
+| Day Couter (DC) Lower | `0-255` | `0x0B` | The lower 8 bits of the Day Counter                                                        |
+| DC Upper, Halt, Carry |         | `0x0C` | bit 0 => 9th bit of the Day Counter,<br> bit 6 => Halt,<br> bit 7 => Day Counter Carry Bit |
+
+#### RAM and Timer enabling
+
+Writing a value of `0x0A` into the area `0x0000-0x1FFF` will enable the RAM / TIMER registers mapping into `0xA000-0xBFFF`
+
+#### Select the Rom Bank Number of MBC3
+
+When writting into the area `0x2000-0x3FFF`, the 7th first bits of the value will indicated the ROM Bank Number
+
+Example: `0xC5 (0b1100_0101)` => `0x45 (0b0100_0101)`
+
+#### Ram Bank Number or RTC register Selection
+
+Writting specific value into the area `0x4000-0x5FFF` allow the select:
+
+- The RAM Bank Number when the value is `0x00-0x03` and map it to `0xA000-0xBFFF`
+- The RTC register when the value is `0x08-0x0C` and map it to `0xA000-0xBFFF`
+  > typically the adress `0xA000` is used the map the register value
+
+#### Latch Clock Data
+
+When writing the sequence `0x00 -> 0x01` in the area `0x6000-0x7FFF` will update the RTC register from the internal clock of the cartridge.
+
+This set the register to represente the current time of the internal clock, a syncronisation between the register and the clock
 
 ## Sources
 
