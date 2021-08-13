@@ -1,5 +1,3 @@
-# Rendering  
-
 ## Tile Data
 Pixels values are stored in the vram, in `0x8000-0x97FF`. A pixel value is defined on 2 bits (so between 0 and 3). A couple of bytes defines 8 pixels values. The bits of the first byte are the least significant bits of the pixels values, and the bits of the second byte are the most significant bits of the pixels values. In both bytes, bit 7 represents the leftmost pixel, and bit 0 the rightmost.   
 
