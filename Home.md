@@ -19,6 +19,11 @@ Welcome to the GBMU wiki!
 - [WTF is DAA](https://ehaskins.com/2018-01-30%20Z80%20DAA/)
 - [Gameboy Bank Switching](https://b13rg.github.io/Gameboy-Bank-Switching/)
 - [Gameboy: Complete Technical Reference](https://gekkio.fi/files/gb-docs/gbctr.pdf)
+- Packaging
+  - Linux
+    - Appimage
+      - [packaging guide - appimage docs](https://docs.appimage.org/packaging-guide/index.html)
+      - [appimage-builder](https://docs.appimage.org/packaging-guide/introduction.html)
 
 ## Videos
 
